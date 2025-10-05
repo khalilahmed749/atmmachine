@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple ATM</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      height: 100vh;
+      padding: 30px;
+    }
+    .atm {
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 30px;
+      width: 420px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+    h1 {
+      color: #38bdf8;
+      font-size: 28px;
+      margin-bottom: 25px;
+    }
+    h3 {
+      font-size: 22px;
+      margin: 20px 0 10px;
+      color: #e2e8f0;
+    }
+    input {
+      width: 250px;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      margin: 10px 0;
+      text-align: center;
+      font-size: 20px;
+      outline: none;
+    }
+    .btn {
+      background: #38bdf8;
+      border: none;
+      padding: 14px 25px;
+      margin: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #0ea5e9;
+      color: #fff;
+    }
+    .result {
+      margin-top: 20px;
+      text-align: left;
+      background: #334155;
+      padding: 18px;
+      border-radius: 10px;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="atm">
+    <h1>💳 Simple ATM</h1>
+
+    <!-- Deposit -->
+    <h3>Deposit Cash</h3>
+    <input type="number" id="depositAmount" placeholder="Enter amount">
+    <br>
+    <button class="btn" onclick="deposit()">Deposit</button>
+
+    <!-- Withdraw -->
+    <h3>Withdraw Cash</h3>
+    <input type="number" id="withdrawAmount" placeholder="Enter amount">
+    <br>
+    <button class="btn" onclick="withdraw()">Withdraw</button>
+
+    <div class="result" id="output"></div>
+  </div>
+
+  <script>
+    const denoms = [5000, 1000, 500, 100, 50, 20, 10];
+    let balance = 0;
+
+    function breakdown(amount) {
+      let remaining = amount;
+      let notes = {};
+      for (let d of denoms) {
+        let count = Math.floor(remaining / d);
+        if (count > 0) {
+          notes[d] = count;
+          remaining -= count * d;
+        }
+      }
+      return notes;
+    }
+
+    function showBreakdown(amount, action) {
+      const notes = breakdown(amount);
+      let html = `<strong>${action}:</strong> ${amount}<br><br>Note details:<br>`;
+      for (let d of denoms) {
+        if (notes[d]) {
+          html += `💵 ${d} : ${notes[d]}<br>`;
+        }
+      }
+      html += `<br><strong>Balance:</strong> ${balance}`;
+      document.getElementById("output").innerHTML = html;
+    }
+
+    function deposit() {
+      const amount = parseInt(document.getElementById("depositAmount").value);
+      if (isNaN(amount) || amount <= 0) {
+        alert("Enter a valid amount");
+        return;
+      }
+      balance += amount;
+      showBreakdown(amount, "Deposited");
+    }
+
+    function withdraw() {
+      const amount = parseInt(document.getElementById("withdrawAmount").value);
+      if (isNaN(amount) || amount <= 0) {
+        alert("Enter a valid amount");
+        return;
+      }
+      if (amount > balance) {
+        alert("Insufficient balance!");
+        return;
+      }
+      balance -= amount;
+      showBreakdown(amount, "Withdrawn");
+    }
+  </script>
+</body>
+</html>
